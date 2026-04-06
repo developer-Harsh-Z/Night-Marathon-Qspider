@@ -2,9 +2,10 @@ import User from "../models/user-model.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
+const JWT_SECRET = process.env.JWT_SECRET || "dev-secret";
+
 const generateToken = (userId) => {
-  let token = jwt.sign({ userId }, "secret", { expiresIn: "1d" });
-  return token;
+  return jwt.sign({ userId }, JWT_SECRET, { expiresIn: "1d" });
 };
 
 // register

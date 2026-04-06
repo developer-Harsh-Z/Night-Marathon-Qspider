@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
 import QAItem from "../components/QAItems";
@@ -64,11 +64,6 @@ const InterviewPrep = () => {
 
   return (
     <div className="w-full min-h-screen bg-slate-50">
-      <Toaster
-        position="top-right"
-        toastOptions={{ className: "!text-sm !font-medium" }}
-      />
-
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* ── Header ── */}
         <div className="flex items-center justify-between mb-8">
@@ -112,15 +107,10 @@ const InterviewPrep = () => {
         ) : (
           <AnimatePresence>
             <div className="space-y-4">
-              {questions.map((q, i) => (
-                <motion.div
-                  key={q._id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2, delay: i * 0.05 }}
-                >
+              {questions.map((q) => (
+                <div key={q._id}>
                   <QAItem item={q} />
-                </motion.div>
+                </div>
               ))}
             </div>
           </AnimatePresence>

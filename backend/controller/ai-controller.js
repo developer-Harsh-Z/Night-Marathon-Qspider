@@ -1,6 +1,3 @@
-import dotenv from "dotenv";
-dotenv.config();
-
 import { GoogleGenAI } from "@google/genai";
 import Question from "../models/question-model.js";
 import Session from "../models/session-model.js";
@@ -15,7 +12,6 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 // @route   POST /api/ai/generate-questions
 // @access  Private
 export const generateInterviewQuestions = async (req, res) => {
-  console.log("hi");
   try {
     const { sessionId } = req.body; //! read sessionId, not role/experience
 
@@ -40,15 +36,12 @@ export const generateInterviewQuestions = async (req, res) => {
     }
 
     const { role, experience, topicsToFocus } = session;
-    console.log("session: ", session);
-
     //? 2. generate via Gemini
     const prompt = questionAnswerPrompt(role, experience, topicsToFocus, 10);
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: prompt,
     });
-    console.log("response: ", response);
 
     const parts = response.candidates?.[0]?.content?.parts ?? [];
     const rawText = parts
@@ -163,20 +156,5 @@ export const generateConceptExplanation = async (req, res) => {
       message: "Failed to generate explanation",
       error: error.message,
     });
-  }
-};
-
-export const getSessionById = async (req, res) => {
-  try {
-    const session = await Session.findById(req.params.id).populate("questions"); // ← this was missing
-
-    if (!session)
-      return res
-        .status(404)
-        .json({ success: false, message: "Session not found" });
-
-    res.status(200).json({ success: true, session });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
   }
 };

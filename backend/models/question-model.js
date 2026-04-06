@@ -6,8 +6,10 @@ const questionsSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Session",
     },
-    question: String,
-    answer: String,
+    question: { type: String, required: true },
+    answer: { type: String, default: "" },
+    note: { type: String, default: "" },
+    isPinned: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

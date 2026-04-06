@@ -12,7 +12,8 @@ const LandingPage = () => {
       </h1>
 
       <p className="text-gray-600 max-w-xl mb-6">
-        G 
+        Generate role-specific interview questions, review clean markdown
+        answers, and build confidence with focused AI-assisted prep sessions.
       </p>
 
       <button

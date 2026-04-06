@@ -1,0 +1,4 @@
+◇ injecting env (4) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+MongoDB connected
+Server started on port 9001
+1
